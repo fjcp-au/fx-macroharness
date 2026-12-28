@@ -1,0 +1,34 @@
+[package]
+name        = "macroharness-core"
+description = "fx-macroharness's engine: the hub: the session registry and its watchers, over the crates that hold the wire, the session kinds, the microspaces on disk, the prompts and the phone pushes"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+publish     = false
+
+[dependencies]
+libc          = { workspace = true }
+macroharness-nav = { workspace = true }
+macroharness-process = { workspace = true }
+macroharness-push = { workspace = true }
+macroharness-prompts = { workspace = true }
+macroharness-sessions = { workspace = true }
+macroharness-spaces = { workspace = true }
+macroharness-terminal = { workspace = true }
+macroharness-wire = { workspace = true }
+microharness-convos = { workspace = true }
+microprotocol = { workspace = true }
+microprotocol-log = { workspace = true }
+microprotocol-util = { workspace = true }
+notify        = { workspace = true }
+microprotocol-sandbox = { workspace = true }
+serde         = { workspace = true }
+serde_json    = { workspace = true }
+toml          = { workspace = true }
+tracing       = { workspace = true }
+
+[dev-dependencies]
+base64        = { workspace = true }
+tempfile      = { workspace = true }
+toml          = { workspace = true }

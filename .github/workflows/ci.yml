@@ -1,0 +1,71 @@
+name: ci
+
+# Started by hand only: Actions tab, "Run workflow".
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-26
+    # fx-microprotocol sits beside the harness: `.microspace/release-gate.toml` requires `../fx-microprotocol/...`
+    defaults:
+      run:
+        working-directory: fx-macroharness
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: fx-macroharness
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: fjcp-au/fx-microprotocol
+          path: fx-microprotocol
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@1.99.0
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-nextest
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            fx-macroharness/tmp/target
+          key: cargo-${{ runner.os }}-${{ hashFiles('fx-macroharness/Cargo.lock') }}
+          restore-keys: cargo-${{ runner.os }}-
+      # the runner's /Applications/Xcode.app is a link to a versioned folder, and the harness warns of a link at a path its config grants; put the real folder at that path
+      - name: Make Xcode.app a real folder
+        run: |
+          target=$(readlink /Applications/Xcode.app || true)
+          if [ -n "$target" ]; then
+            case "$target" in /*) ;; *) target="/Applications/$target" ;; esac
+            sudo rm /Applications/Xcode.app
+            sudo mv "$target" /Applications/Xcode.app
+            sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          fi
+          test ! -L /Applications/Xcode.app
+          echo "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer" >> "$GITHUB_ENV"
+          xcode-select -p
+      - name: Make tmp
+        run: mkdir -p tmp
+      # the pins are file:// URLs of the author's checkouts; on a runner they resolve to the public repos
+      - name: Resolve the shared-crate pins
+        run: git config --global url."https://github.com/fjcp-au/".insteadOf "file:///Users/felix/Development/fx-agents/"
+      # a runner has no sandbox, so one job runs both partitions, inside first; every test's result shows as it ends
+      # TMPDIR is short, outside /var/folders and not behind a link: socket paths must fit, and the link tests need a real path (/tmp is a link)
+      - name: Inside tests
+        env:
+          TMPDIR: /private/tmp/mh
+        run: |
+          mkdir -p "$TMPDIR"
+          cargo nextest run --workspace --locked --profile inside --status-level all --final-status-level fail
+      - name: Outside tests
+        env:
+          TMPDIR: /private/tmp/mh
+        run: |
+          mkdir -p "$TMPDIR"
+          cargo nextest run --workspace --locked --profile outside --status-level all --final-status-level fail

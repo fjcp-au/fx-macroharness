@@ -1,0 +1,9 @@
+# The user's config for the binary's tests (XDG_CONFIG_HOME points at
+# fixtures/user-config): no automatic archive and no archive sweep, so no
+# test ever runs the installed MICA over its temporary microspaces.
+format  = "fx-macrospace-config"
+version = 2
+
+[macroharness]
+auto-archive      = false
+archive-keep-days = 0

@@ -1,0 +1,16 @@
+[package]
+name        = "macroharness-nav"
+description = "fx-macroharness's navigation tree: the rows of nav-root and nav-microspace, built from what the hub holds"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+publish     = false
+
+[dependencies]
+macroharness-wire  = { workspace = true }
+microprotocol      = { workspace = true }
+microprotocol-util = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

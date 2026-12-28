@@ -1,0 +1,12 @@
+/tmp/
+/worktrees/
+/.microspace/mail/
+/target/
+*.profraw
+__pycache__/
+.coverage
+**/*.agent/conversation/
+**/*.agent/shells.json*
+**/*.agent/stopped.json*
+**/*.agent/reminders.json*
+/crates/macroharness/--features.log

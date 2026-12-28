@@ -1,0 +1,4 @@
+# The install facts for this repo; the script is the global reported install-binaries
+crates = ["crates/macroharness"]
+binary = "fx-macroharness"
+note   = "A running macroscope window keeps its old harness until it is reopened"

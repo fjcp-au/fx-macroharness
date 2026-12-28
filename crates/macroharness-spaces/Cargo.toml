@@ -1,0 +1,30 @@
+[package]
+name        = "macroharness-spaces"
+description = "fx-macroharness's microspaces on disk: their config, the sweep that finds them, and making, browsing and clearing what they hold"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+publish     = false
+
+[dependencies]
+libc                = { workspace = true }
+macroharness-wire   = { workspace = true }
+microharness-config = { workspace = true }
+microharness-convos = { workspace = true }
+microprotocol       = { workspace = true }
+microprotocol-sandbox = { workspace = true }
+microprotocol-log    = { workspace = true }
+microprotocol-util      = { workspace = true }
+tracing             = { workspace = true }
+rustix              = { workspace = true }
+serde               = { workspace = true }
+sha2                = { workspace = true }
+serde_json          = { workspace = true }
+toml                = { workspace = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-foundation-sys = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

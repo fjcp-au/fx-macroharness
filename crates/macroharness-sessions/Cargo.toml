@@ -1,0 +1,22 @@
+[package]
+name        = "macroharness-sessions"
+description = "fx-macroharness's session kinds that run beside a window's terminals: the agent, the mover, the viewer and the editor"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+publish     = false
+
+[dependencies]
+macroharness-process = { workspace = true }
+macroharness-push    = { workspace = true }
+macroharness-wire    = { workspace = true }
+libc                 = { workspace = true }
+microprotocol        = { workspace = true }
+microprotocol-util       = { workspace = true }
+tracing              = { workspace = true }
+serde                = { workspace = true }
+serde_json           = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

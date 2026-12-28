@@ -1,0 +1,19 @@
+[profile.ci]
+slow-timeout   = { period = "30s", terminate-after = 4 }
+fail-fast      = false
+failure-output = "immediate-final"
+
+# The suite in two parts that partition it, by a naming convention: a test
+# whose own name (the function's) starts with `outside_` runs outside the
+# sandbox (it needs a PTY, or a TCP listener, which MICA's sandbox refuses);
+# every other test runs inside the sandbox. The release gate runs `inside`
+# with no prompt, and `outside` only through its unsandboxed twin, with
+# the human's y/N; it checks that every test is in exactly one. See
+# docs/technical-design.md, "Tests".
+[profile.inside]
+inherits       = "ci"
+default-filter = "not test(/(^|::)outside_[^:]*$/)"
+
+[profile.outside]
+inherits       = "ci"
+default-filter = "test(/(^|::)outside_[^:]*$/)"

@@ -1,0 +1,91 @@
+[workspace]
+resolver = "2"
+
+members = [
+    "crates/macroharness-push",
+    "crates/macroharness-process",
+    "crates/macroharness-wire",
+    "crates/macroharness-terminal",
+    "crates/macroharness-sessions",
+    "crates/macroharness-spaces",
+    "crates/macroharness-prompts",
+    "crates/macroharness-core",
+    "crates/macroharness-links",
+    "crates/macroharness-nav",
+    "crates/macroharness",
+]
+
+
+[workspace.package]
+rust-version = "1.87"
+edition      = "2021"
+version      = "1.237.0"
+license      = "MIT"
+repository   = "https://github.com/fjcp-au/fx-macroharness"
+
+
+[workspace.dependencies]
+# the shared crates live in fx-microprotocol, in `fx-agents/`: the wire and the utilities at one tag
+microprotocol      = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+microprotocol-util = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+# the suite's plain logs (`init`, `resolve`, `critical!`), at the wire's tag
+microprotocol-log  = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+# the config tiers' merge and the declared links' loader (`links::load`, `level_packages`)
+microprotocol-sandbox = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+# the agent store: the one reader and writer of the old store (`agents/`, `convos/`) and the `.agent` packages, in fx-microharness
+microharness-convos = { git = "file:///Users/felix/Development/fx-agents/fx-microharness", tag = "v3.117.1" }
+# MICA's config chain and its start's resolution (`starts_with`), in fx-microharness
+# (122607) accepts the `[level]` table in every config tier
+microharness-config = { git = "file:///Users/felix/Development/fx-agents/fx-microharness", tag = "v3.117.1" }
+macroharness-core = { path = "crates/macroharness-core"                            }
+macroharness-links = { path = "crates/macroharness-links"                          }
+macroharness-nav = { path = "crates/macroharness-nav"                              }
+macroharness-process = { path = "crates/macroharness-process"                      }
+macroharness-push = { path = "crates/macroharness-push"                            }
+macroharness-wire = { path = "crates/macroharness-wire"                            }
+macroharness-terminal = { path = "crates/macroharness-terminal"                    }
+macroharness-sessions = { path = "crates/macroharness-sessions"                    }
+macroharness-spaces = { path = "crates/macroharness-spaces"                        }
+macroharness-prompts = { path = "crates/macroharness-prompts"                      }
+
+base64            = "0.22"
+# a Finder alias's stored path, read from its bookmark, never resolved (the tree's links)
+core-foundation-sys = { version = "0.8", features = ["mac_os_10_8_features"] }
+httparse          = "1.10"
+libc              = "0.2"
+# the tmp sweep's sizes, read through no-follow handles (as microharness-convos's `confined` does)
+rustix            = { version = "1", default-features = false, features = ["std", "fs"] }
+tempfile          = "3"
+# the APNs sender: HTTP/2 over macOS's own TLS (ALPN), and the ES256 provider token
+reqwest           = { version = "0.13", default-features = false, features = ["blocking", "http2", "native-tls"] }
+p256              = { version = "0.13", features = ["ecdsa", "pkcs8", "pem"] }
+# the stand-in APNs endpoint, in tests
+h2                = "0.4"
+http              = "1"
+bytes             = "1"
+tokio             = { version = "1", features = ["rt", "net"] }
+toml              = { version = "1", default-features = false, features = ["parse", "display", "serde"] }
+vt100             = "0.18"
+# the tree's watcher: FSEvents with file events (8.2 is the last line on Rust 1.87; 9 needs 1.91)
+notify            = { version = "8.2.1", default-features = false, features = ["macos_fsevent"] }
+# the log lines' macros (microprotocol-log's layer writes them)
+tracing           = "0.1"
+
+sha2              = "0.10"
+serde             = { version = "1", features = ["derive"        ] }
+serde_json        = { version = "1", features = ["preserve_order"] }
+
+
+# Less debug info keeps tmp/target/ small; backtraces keep file and line
+# (the test profile inherits dev).
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+
+[profile.release]
+lto   = "thin"
+# symbols kept, so a `sample` profile names the functions (115119)
+strip = "debuginfo"

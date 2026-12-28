@@ -1,0 +1,16 @@
+[build]
+rustflags = ["-D", "warnings"]
+# tmp/ is git-ignored: a clone makes it (CI's "Make tmp" step); the sandbox can write it, so a build never has to create a top-level dir
+target-dir = "tmp/target"
+
+[env]
+# a debug build's package functions (`locations::package_suffix`) then make and look for `*.agent-test` packages: the
+# sandbox's built-in rules refuse any write at or under a `*.agent`. A release build ignores it, and a value set in the
+# environment wins (an outside run may set `.agent`, to test the real one)
+MICA_TEST_PACKAGE_SUFFIX = { value = ".agent-test", force = false }
+# rustc (finding the macOS SDK) and the /usr/bin/cc shim (linking) both look
+# their tools up through xcrun, which caches the lookups in the per-user temp
+# dir under /var/folders/ (ignoring TMPDIR); the sandbox denies that, so each
+# link printed "couldn't create cache file" and ran xcodebuild uncached; the
+# cache goes in tmp/ instead (a value set in the environment still wins)
+xcrun_db = { value = "tmp/xcrun_db", relative = true }

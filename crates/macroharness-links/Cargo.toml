@@ -1,0 +1,20 @@
+[package]
+name        = "macroharness-links"
+description = "fx-macroharness's links to the outside: sharing over HTTP, and the stdio link to macroscope"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+publish     = false
+
+[dependencies]
+httparse          = { workspace = true }
+libc              = { workspace = true }
+macroharness-core = { workspace = true }
+macroharness-process = { workspace = true }
+macroharness-spaces = { workspace = true }
+macroharness-wire = { workspace = true }
+serde_json        = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

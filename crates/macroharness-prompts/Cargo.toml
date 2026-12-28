@@ -1,0 +1,18 @@
+[package]
+name        = "macroharness-prompts"
+description = "fx-macroharness's prompts to agents: the on-idle queue, the mail notices queued on it, and the agents' reminders"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+publish     = false
+
+[dependencies]
+macroharness-spaces = { workspace = true }
+macroharness-wire   = { workspace = true }
+microprotocol       = { workspace = true }
+serde               = { workspace = true }
+serde_json          = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

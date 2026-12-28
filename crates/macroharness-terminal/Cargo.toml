@@ -1,0 +1,21 @@
+[package]
+name        = "macroharness-terminal"
+description = "fx-macroharness's terminal sessions: the emulator and its rows, and the shells a window's sessions run"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+publish     = false
+
+[dependencies]
+base64               = { workspace = true }
+macroharness-process = { workspace = true }
+macroharness-wire    = { workspace = true }
+microprotocol        = { workspace = true }
+microprotocol-util       = { workspace = true }
+serde                = { workspace = true }
+serde_json           = { workspace = true }
+vt100                = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

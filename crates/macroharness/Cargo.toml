@@ -1,0 +1,30 @@
+[package]
+name        = "macroharness"
+description = "fx-macroharness's binary: the stdio link to fx-macroscope, and the binary-level tests"
+version.workspace      = true
+edition.workspace      = true
+rust-version.workspace = true
+license.workspace      = true
+publish     = false
+
+[[bin]]
+name = "fx-macroharness"
+path = "src/bin/fx-macroharness.rs"
+
+[dependencies]
+macroharness-core  = { workspace = true }
+macroharness-links = { workspace = true }
+macroharness-process = { workspace = true }
+macroharness-push = { workspace = true }
+macroharness-sessions = { workspace = true }
+macroharness-spaces = { workspace = true }
+macroharness-wire = { workspace = true }
+microprotocol-log = { workspace = true }
+tracing           = { workspace = true }
+
+[dev-dependencies]
+base64            = { workspace = true }
+microprotocol-sandbox = { workspace = true }
+libc              = { workspace = true }
+serde_json        = { workspace = true }
+tempfile          = { workspace = true }

@@ -1,0 +1,9 @@
+{
+  "format": "fx-agent",
+  "version": 1,
+  "stamp": "2026-12-18-103353+0800",
+  "name": "bli-023329-engineer",
+  "role": "coding",
+  "starter": "maha/queue-tool",
+  "started": "2026-12-18T10:33:53+08:00"
+}
