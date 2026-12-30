@@ -26,17 +26,17 @@ repository   = "https://github.com/fjcp-au/fx-macroharness"
 
 [workspace.dependencies]
 # the shared crates live in fx-microprotocol, in `fx-agents/`: the wire and the utilities at one tag
-microprotocol      = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
-microprotocol-util = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+microprotocol      = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.60.0" }
+microprotocol-util = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.60.0" }
 # the suite's plain logs (`init`, `resolve`, `critical!`), at the wire's tag
-microprotocol-log  = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+microprotocol-log  = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.60.0" }
 # the config tiers' merge and the declared links' loader (`links::load`, `level_packages`)
-microprotocol-sandbox = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+microprotocol-sandbox = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.60.0" }
 # the agent store: the one reader and writer of the old store (`agents/`, `convos/`) and the `.agent` packages, in fx-microharness
-microharness-convos = { git = "file:///Users/felix/Development/fx-agents/fx-microharness", tag = "v3.117.1" }
+microharness-convos = { git = "file:///Users/felix/Development/fx-agents/fx-microharness", tag = "v3.117.2" }
 # MICA's config chain and its start's resolution (`starts_with`), in fx-microharness
 # (122607) accepts the `[level]` table in every config tier
-microharness-config = { git = "file:///Users/felix/Development/fx-agents/fx-microharness", tag = "v3.117.1" }
+microharness-config = { git = "file:///Users/felix/Development/fx-agents/fx-microharness", tag = "v3.117.2" }
 macroharness-core = { path = "crates/macroharness-core"                            }
 macroharness-links = { path = "crates/macroharness-links"                          }
 macroharness-nav = { path = "crates/macroharness-nav"                              }

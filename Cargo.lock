@@ -1011,8 +1011,8 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "microharness-config"
-version = "3.117.1"
-source = "git+file:///Users/felix/Development/fx-agents/fx-microharness?tag=v3.117.1#8f650d0254cd08bb03669b48eda13224e53beae2"
+version = "3.117.2"
+source = "git+file:///Users/felix/Development/fx-agents/fx-microharness?tag=v3.117.2#49ac5223947fa8cf4dd509ee17d3d534f69e8677"
 dependencies = [
  "libc",
  "microharness-convos",
@@ -1029,8 +1029,8 @@ dependencies = [
 
 [[package]]
 name = "microharness-convos"
-version = "3.117.1"
-source = "git+file:///Users/felix/Development/fx-agents/fx-microharness?tag=v3.117.1#8f650d0254cd08bb03669b48eda13224e53beae2"
+version = "3.117.2"
+source = "git+file:///Users/felix/Development/fx-agents/fx-microharness?tag=v3.117.2#49ac5223947fa8cf4dd509ee17d3d534f69e8677"
 dependencies = [
  "libc",
  "microprotocol",
@@ -1043,8 +1043,8 @@ dependencies = [
 
 [[package]]
 name = "microharness-events"
-version = "3.117.1"
-source = "git+file:///Users/felix/Development/fx-agents/fx-microharness?tag=v3.117.1#8f650d0254cd08bb03669b48eda13224e53beae2"
+version = "3.117.2"
+source = "git+file:///Users/felix/Development/fx-agents/fx-microharness?tag=v3.117.2#49ac5223947fa8cf4dd509ee17d3d534f69e8677"
 dependencies = [
  "microprotocol",
  "microprotocol-util",
@@ -1054,8 +1054,8 @@ dependencies = [
 
 [[package]]
 name = "microprotocol"
-version = "8.59.2"
-source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?tag=v8.59.2#80e04c07bc04125ea81a490eb5b90afb775c0711"
+version = "8.60.0"
+source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?tag=v8.60.0#43a8baf7f8e3157ae5d8ccb3914112b9e31df7fb"
 dependencies = [
  "microprotocol-util",
  "regex",
@@ -1068,8 +1068,8 @@ dependencies = [
 
 [[package]]
 name = "microprotocol-log"
-version = "8.59.2"
-source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?tag=v8.59.2#80e04c07bc04125ea81a490eb5b90afb775c0711"
+version = "8.60.0"
+source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?tag=v8.60.0#43a8baf7f8e3157ae5d8ccb3914112b9e31df7fb"
 dependencies = [
  "libc",
  "microprotocol-util",
@@ -1079,8 +1079,8 @@ dependencies = [
 
 [[package]]
 name = "microprotocol-sandbox"
-version = "8.59.2"
-source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?tag=v8.59.2#80e04c07bc04125ea81a490eb5b90afb775c0711"
+version = "8.60.0"
+source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?tag=v8.60.0#43a8baf7f8e3157ae5d8ccb3914112b9e31df7fb"
 dependencies = [
  "microprotocol-util",
  "regex",
@@ -1093,8 +1093,8 @@ dependencies = [
 
 [[package]]
 name = "microprotocol-util"
-version = "8.59.2"
-source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?tag=v8.59.2#80e04c07bc04125ea81a490eb5b90afb775c0711"
+version = "8.60.0"
+source = "git+file:///Users/felix/Development/fx-agents/fx-microprotocol?tag=v8.60.0#43a8baf7f8e3157ae5d8ccb3914112b9e31df7fb"
 dependencies = [
  "libc",
  "rustix",
