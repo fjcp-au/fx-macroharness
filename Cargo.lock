@@ -827,7 +827,7 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "macroharness"
-version = "1.237.0"
+version = "1.238.0"
 dependencies = [
  "base64 0.22.1",
  "libc",
@@ -847,7 +847,7 @@ dependencies = [
 
 [[package]]
 name = "macroharness-core"
-version = "1.237.0"
+version = "1.238.0"
 dependencies = [
  "base64 0.22.1",
  "libc",
@@ -874,7 +874,7 @@ dependencies = [
 
 [[package]]
 name = "macroharness-links"
-version = "1.237.0"
+version = "1.238.0"
 dependencies = [
  "httparse",
  "libc",
@@ -888,7 +888,7 @@ dependencies = [
 
 [[package]]
 name = "macroharness-nav"
-version = "1.237.0"
+version = "1.238.0"
 dependencies = [
  "macroharness-wire",
  "microprotocol",
@@ -898,7 +898,7 @@ dependencies = [
 
 [[package]]
 name = "macroharness-process"
-version = "1.237.0"
+version = "1.238.0"
 dependencies = [
  "base64 0.22.1",
  "libc",
@@ -908,7 +908,7 @@ dependencies = [
 
 [[package]]
 name = "macroharness-prompts"
-version = "1.237.0"
+version = "1.238.0"
 dependencies = [
  "macroharness-spaces",
  "macroharness-wire",
@@ -920,7 +920,7 @@ dependencies = [
 
 [[package]]
 name = "macroharness-push"
-version = "1.237.0"
+version = "1.238.0"
 dependencies = [
  "base64 0.22.1",
  "bytes",
@@ -939,7 +939,7 @@ dependencies = [
 
 [[package]]
 name = "macroharness-sessions"
-version = "1.237.0"
+version = "1.238.0"
 dependencies = [
  "libc",
  "macroharness-process",
@@ -955,7 +955,7 @@ dependencies = [
 
 [[package]]
 name = "macroharness-spaces"
-version = "1.237.0"
+version = "1.238.0"
 dependencies = [
  "core-foundation-sys",
  "libc",
@@ -977,7 +977,7 @@ dependencies = [
 
 [[package]]
 name = "macroharness-terminal"
-version = "1.237.0"
+version = "1.238.0"
 dependencies = [
  "base64 0.22.1",
  "macroharness-process",
@@ -992,7 +992,7 @@ dependencies = [
 
 [[package]]
 name = "macroharness-wire"
-version = "1.237.0"
+version = "1.238.0"
 dependencies = [
  "macroharness-push",
  "microprotocol",

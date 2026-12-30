@@ -19,7 +19,7 @@ members = [
 [workspace.package]
 rust-version = "1.87"
 edition      = "2021"
-version      = "1.237.0"
+version      = "1.238.0"
 license      = "MIT"
 repository   = "https://github.com/fjcp-au/fx-macroharness"
 
