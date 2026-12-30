@@ -62,12 +62,19 @@ fn a_new_session_that_names_the_feature_is_told_at_its_hello() {
     let rig = rig_with(|_| {});
     let (_, boss) = running(&rig, BOSS, "boss");
     let (_, tabs) = running(&rig, TABS, "tabs");
+    hello(&tabs, true);
     boss_stops(&boss, "tabs");
+    wait_for("the pending line", || told(&tabs) == vec![true]);
+    // its MICA exits (the mark stays) and the agent is started again
+    rig.fake(1).events.exited(Some(0));
     let a = rig.client();
     a.settle();
-    assert!(told(&tabs).is_empty());
-    hello(&tabs, true);
-    wait_for("the pending line", || told(&tabs) == vec![true]);
+    let (_, again) = rig.start(&a);
+    again.says(json!({"type":"conversation-changed","id":"tabs","stamp":TABS}));
+    a.settle();
+    assert!(told(&again).is_empty(), "nothing before its hello");
+    hello(&again, true);
+    wait_for("the pending line", || told(&again) == vec![true]);
 }
 
 #[test]
