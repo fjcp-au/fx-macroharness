@@ -83,6 +83,10 @@ fn state_name(state: StopState) -> &'static str {
 #[derive(Default)]
 pub(super) struct Stops {
     pub(super) marks: BTreeMap<(String, String), Stop>,
+    /// the agent sessions whose MICA's `hello` names `stop-pending`
+    pub(super) hears: std::collections::BTreeSet<String>,
+    /// what each such session was last told is pending: (by, at)
+    pub(super) told: BTreeMap<String, (String, String)>,
 }
 
 /// The human's request that lifts a stop with `lift_stop` (101150)
@@ -183,6 +187,7 @@ impl Hub {
     pub(super) fn stops_changed(&mut self, key: &(String, String), what: &str) {
         let state = self.stop_agent_state(key);
         tracing::info!("{}", stop_line(key, &format!("{what} [agent: {state}]")));
+        self.stop_pending_changed(key);
         self.nav_follow();
         // the alert's `held` list is read again at the next look
         self.red_alert.at = None;

@@ -4432,6 +4432,7 @@ impl Hub {
         if live_is_agent {
             self.place_hello(session, &payload);
             self.run_hello(session, &payload);
+            self.stop_pending_hello(session, &payload);
             self.command_hello(session, &payload);
             self.mail_hello(session, &payload);
         }
@@ -4589,6 +4590,7 @@ impl Hub {
         }
         self.pause_output(session, &payload);
         self.stop_seen(session);
+        self.stop_pending_sync(session);
         self.submit_if_idle(session);
         self.refresh(session);
         self.pacing_seen(session);
@@ -4813,6 +4815,7 @@ impl Hub {
         self.command_gone(session);
         self.place_session_gone(session);
         self.run_session_gone(session);
+        self.stop_pending_gone(session);
         self.mcp_session_gone(session);
         self.pacing_gone(session);
         if exited.is_none() {
@@ -4937,6 +4940,7 @@ impl Hub {
         self.command_gone(&session);
         self.place_session_gone(&session);
         self.run_session_gone(&session);
+        self.stop_pending_gone(&session);
         self.mcp_session_gone(&session);
         self.pacing_gone(&session);
         self.remember();
@@ -5472,6 +5476,7 @@ mod shells_import;
 mod slow;
 mod starting;
 mod status;
+mod stop_pending;
 mod stopping;
 mod surfacing;
 mod sweep;

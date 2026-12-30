@@ -93,7 +93,7 @@ const LAST_VALUE_TYPES: &[&str] = &[
     "limit",
 ];
 /// the lines only the harness writes to MICA (`harness`, `editors`,
-/// `urgent-mail`, `place`, `harness-event`, `mcp-token`): refused from a
+/// `urgent-mail`, `place`, `harness-event`, `stop-pending`, `mcp-token`): refused from a
 /// watcher, so no client can pass one off as the harness's (the location
 /// design), nor hand an agent a token
 pub const HARNESS_ONLY_TYPES: &[&str] = &[
@@ -103,6 +103,7 @@ pub const HARNESS_ONLY_TYPES: &[&str] = &[
     "place",
     "pacing-answer",
     "harness-event",
+    "stop-pending",
     "mcp-token",
 ];
 /// the harness's own input (`macroharness_prompts::idle::HARNESS_CLIENT`,

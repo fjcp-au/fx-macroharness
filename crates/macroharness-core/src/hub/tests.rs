@@ -2614,6 +2614,7 @@ mod red_alert;
 mod star;
 mod starting;
 mod starts;
+mod stop_pending;
 mod stopper_note;
 mod stopping;
 mod surfacing;
